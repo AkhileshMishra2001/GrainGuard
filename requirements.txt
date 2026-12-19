@@ -1,0 +1,4 @@
+# Optional, for refitting the local comparator. Use Python 3.11 or 3.12.
+scikit-learn==1.8.0
+numpy==2.3.5
+scipy==1.17.0

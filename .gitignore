@@ -1,0 +1,17 @@
+.venv/
+.hf/
+.env
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+private/
+checkpoints/
+evaluation/
+release/
+*.safetensors
+*.tgz
+*.zip
+.vscode/
+.env.*
+*.pem
+*.key

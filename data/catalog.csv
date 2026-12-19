@@ -1,0 +1,18 @@
+path,grain,definition,state
+mart.claims.paid_amount,service line,whole claim paid total repeated on every service line,current
+finance.settlement.net_paid_usd,claim,net paid total for the whole claim once,current
+mart.service.paid_amount,service line,paid allocated to this service line,current
+bi.month_end.paid_amount,claim month,paid combined by claim month,current
+archive.closed.paid_amount,claim,paid total before migration,retired
+mart.claims.member_id,service line,enterprise member identifier on the service line,current
+core.members.member_id,member,stable enterprise member identifier,current
+finance.settlement.member_id,claim,enterprise member identifier on the claim,current
+source.intake.member_id,claim,source system member identifier on the claim,current
+mart.claims.status,service line,latest service line status,current
+mart.header.status,claim,latest claim status,current
+core.members.status,member,latest member status,current
+history.claim_log.status,claim change,claim status at each historical change,current
+staging.receipt.event_date,claim,date the claim was received,current
+finance.settlement.event_date,claim,date the claim was adjudicated,current
+mart.ingest.event_date,claim,date loaded into the warehouse,current
+mart.service.event_date,service line,date the service line was updated,current

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GrainGuard · Mapping review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#172e32;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+:root{--green:#006854;--line:#d9e0dc;--slate:#4d6467;--dark:#123236}
+button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,input,select{border:1px solid #c4d1cd;border-radius:7px;padding:10px 13px;background:white}button{font-weight:600}button:hover{border-color:#007463;background:#f2faf6}input,select{width:100%;min-width:0}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #72cfc0;outline-offset:2px}
+header{background:var(--dark);color:white}.bar,main{max-width:1180px;margin:auto;padding:0 26px}.bar,.between,.identity,.lineup{display:flex;align-items:center;justify-content:space-between;gap:14px}.bar{height:66px}.identity{gap:10px;font-size:20px;font-weight:650;letter-spacing:-.6px}.dot{display:inline-block;width:7px;height:7px;background:#9ce2c3;border-radius:50%;margin-right:6px}
+main{padding-bottom:46px}.intro{margin:26px 0 18px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,33px);letter-spacing:-1.2px;line-height:1.3;font-weight:650}h2{font-size:19px;font-weight:650;letter-spacing:-.4px}p{color:var(--slate)}.intro p{margin-top:3px}
+small,.small{font-size:13px}label,.cap{display:block;font-size:12px;font-weight:650;letter-spacing:.2px}label input{display:block;margin-top:6px;font-size:15px;font-weight:400}.hint{font-weight:400;color:var(--slate)}
+#phase{max-width:235px;font-weight:600;font-size:14px}.box{background:white;border:1px solid var(--line);border-radius:13px;padding:20px 22px;box-shadow:0 2px 3px #16343103}form{display:grid;grid-template-columns:1fr 2.25fr auto;gap:12px;align-items:end}
+#go{background:var(--green);color:white;padding:10px 22px;border-color:var(--green)}#go:hover{background:#075245}
+.examples{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:15px}.examples button{font-size:12px;padding:5px 10px;border-radius:20px;color:var(--slate);font-weight:500}.examples span{margin-right:3px}
+#notice{margin:16px 0;color:#814000;background:#fff2df;border:1px solid #f2dab9;padding:12px 16px;border-radius:9px;font-size:14px}
+.columns{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;align-items:start;margin-top:16px}.columns>div{min-width:0}.cap{text-transform:uppercase;font-size:11px;letter-spacing:1.3px;color:var(--slate)}.pill{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:6px;padding:5px 9px;color:var(--green);background:#dff4eb}.hold{background:#ffedda;color:#994100}
+#title{margin:12px 0 6px;font-size:20px;overflow-wrap:anywhere}#reason{font-size:14px}#trace{padding-top:15px;font-size:12px;color:var(--slate)}.top{margin-bottom:14px}
+.list{margin-top:17px;border-top:1px solid var(--line)}.row{display:flex;align-items:start;gap:11px;padding:13px 0;border-bottom:1px solid #e6ebe8;font-size:13px}.row:last-child{border:0;padding-bottom:0}.letter{flex-shrink:0;border:1px solid var(--line);border-radius:6px;width:25px;height:25px;text-align:center;line-height:23px;font-size:12px;font-weight:600}.selected .letter{color:white;background:var(--green);border-color:var(--green)}.selected strong{color:var(--green)}.row strong{font-family:Consolas,monospace;overflow-wrap:anywhere;font-size:13.5px}.row p{margin-top:2px}.mark{color:#964009;font-weight:600}
+.big{font-size:27px;letter-spacing:-1px;line-height:1.2;font-weight:600;display:block;margin:5px 0}.cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 15px}.measure{padding:13px;background:#f3f6f5;border-radius:8px;font-size:13px}.measure.warn{background:#fff0e8;color:#963c10}.measure.ok{background:#e1f5ec;color:var(--green)}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}th{font-size:11px;color:var(--slate);font-weight:600}td,th{padding:8px 5px;border-bottom:1px solid #e7ece9}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}.toggle{margin-top:16px;display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}.toggle input{width:auto;margin:0;accent-color:var(--green)}
+details{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}summary{font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);padding:13px;color:white;border-radius:8px;font-size:12px}#result{margin:10px 0 4px;font-size:14px}#audit{margin-top:10px}.muted{color:var(--slate)}#plain{margin:14px 0}.foot{margin-top:22px;font-size:12px;color:var(--slate)}[hidden]{display:none!important}
+@media(max-width:850px){.columns{grid-template-columns:1fr}.bar,main{padding-left:15px;padding-right:15px}form{grid-template-columns:1fr 2fr}#go{grid-column:1/-1}.intro{align-items:start;flex-direction:column;gap:9px}.box{padding:18px}}
+@media(max-width:560px){form{grid-template-columns:1fr}.bar{height:57px}.bar .small{font-size:11px;max-width:49%;text-align:right}.identity{font-size:17px}.measure{padding:10px}.examples span{display:none}.row strong{font-size:12px}h2{font-size:17px}.row{gap:7px}.pill{font-size:10px}#title{font-size:17px}}
+</style></head>
+<body>
+<header><div class="bar"><div class="identity"><svg width="30" height="32" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M3 4L17 1L31 4V17Q31 27 17 34Q3 27 3 17Z" stroke="#8cdebf" stroke-width="2.3"/><path d="M9 12H25M9 17H19M9 22H14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M18 22L21 25L27 18" stroke="#8cdebf" stroke-width="2.4"/></svg>GrainGuard</div><div class="small"><span class="dot"></span><span id="backend">Local session</span></div></div></header>
+<main>
+<div class="between intro"><div><h1>Review a field mapping</h1><p id="subtitle">Find the right column and check what each row represents.</p></div>
+<select id="phase" aria-label="Catalog snapshot"><option value="after">After migration</option><option value="before">Before migration</option></select></div>
+<div class="box">
+<form id="form"><label>Field name<input id="field" value="paid_amount" required maxlength="120"></label><label>Business meaning <span class="hint">· optional</span><input id="desc" value="Net paid total once per claim" maxlength="500" placeholder="What should each row represent?"></label><button id="go">Review mapping &nbsp; →</button></form>
+<div class="examples" id="examples"><span class="small muted">Try</span></div>
+</div>
+<div id="notice" hidden></div>
+<div class="columns" id="main" aria-live="polite">
+<div class="box"><div class="between"><span class="cap">Mapping decision</span><span id="outcome" class="pill"></span></div><h2 id="title"></h2><p id="reason"></p><div id="trace"></div><div id="choices" class="list"></div>
+<details id="all"><summary id="count"></summary><div id="exact"></div></details></div>
+<div class="box"><div class="between"><h2 id="proofhead">Reconciliation</h2><span id="badge" class="pill"></span></div>
+<div id="auditpanel"><p class="small" id="scope"></p><div id="stats" class="cardgrid"></div>
+<p id="result"></p>
+<div class="scroll"><table id="audit"><thead><tr><th>Claim</th><th>Before</th><th>Lines</th><th>Reused sum</th><th>Proposed</th></tr></thead><tbody id="rows"></tbody></table></div>
+<label class="toggle"><input type="checkbox" id="bad">Move $10 between two claims to test the check</label>
+<details><summary>Inspect the SQL checks</summary><pre id="sql"></pre></details></div>
+<div id="plain" hidden></div></div>
+</div><p id="foot" class="foot">Synthetic claims · Read-only review · No production changes</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,txt,cls)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+const fill=(id,t)=>$(id).textContent=t;
+const money=v=>'$'+v;
+const badge=(id,txt,warn)=>{fill(id,txt);$(id).className='pill'+(warn?' hold':'')};
+const presets=[['Field only','paid_amount',''],['Claim total','paid_amount','Net paid total once per claim'],['Service line','paid_amount','Paid for each individual service line'],['Member ID','member_id','Stable enterprise member ID per member'],['Decision date','event_date','When the claim was adjudicated'],['Missing field','loyalty_points','Reward points earned']];
+for(const [label,f,d] of presets){const b=el('button',label);b.onclick=()=>{$('field').value=f;$('desc').value=d;$('bad').checked=false;run()};$('examples').append(b)}
+function entry(c,k,sel){const r=el('div',undefined,'row'+(sel?' selected':''));if(k)r.append(el('span',k,'letter'));const wrap=el('div');wrap.append(el('strong',c.path),el('p','One row per '+c.grain+' · '+c.definition));if(c.state==='retired')wrap.append(el('span','Retired','mark'));r.append(wrap);return r}
+function update(r){
+ let custom=r.mode==='custom';$('phase').hidden=custom;$('examples').hidden=custom;
+ fill('backend',r.backend+' · '+r.size+' fields');
+ fill('foot',custom?'User-supplied metadata · Read-only review · No record data queried':'Synthetic claims · Read-only review · No production changes');
+ const moved=r.changes.find(x=>x.change==='grain changed'&&r.exact.some(c=>x.path===c.path));$('notice').hidden=!moved;
+ if(moved)fill('notice','Grain changed  ·  '+moved.path+' now has one row per '+moved.new.grain+'. It used to have one row per '+moved.old.grain+'.');
+ const blocked=r.decision==='BLOCK',chosen=r.chosen;
+ badge('outcome',blocked?'Blocked':r.verified?'Checks passed':chosen?'Review':r.decision==='ASK'?'Clarify':'No match',blocked||!chosen);
+ fill('title',chosen?chosen.path:r.decision==='ASK'?'More context needed':'No supported mapping');
+ fill('reason',r.reason);
+ fill('trace',r.exact.length+' exact names · '+r.candidates.length+' shortlisted · '+(r.raw?'Model returned '+r.raw:'Catalog lookup only'));
+ $('choices').replaceChildren(...r.candidates.map((c,i)=>entry(c,'ABCD'[i],chosen&&chosen.path===c.path&&!blocked)));
+ $('all').hidden=!r.exact.length;fill('count','All exact name matches ('+r.exact.length+')');$('exact').replaceChildren(...r.exact.map(c=>entry(c,'',false)));
+ const p=r.proof;
+ $('auditpanel').hidden=!p;$('plain').hidden=!!p;
+ if(p){
+ fill('proofhead','Claim total check');badge('badge',p.mismatches?p.mismatches+' mismatches':'All IDs match',p.mismatches>0);
+ fill('scope','Synthetic USD · finance.settlement.net_paid_usd vs. the previous snapshot');
+ $('stats').replaceChildren();
+ for(const [name,v,hint,c] of [['Previous total',p.old,p.keys+' unique claims',''],['Reused query',p.naive,'+'+p.impact_pct+'% across '+p.n+' rows','warn'],['Distinct amounts',p.distinct,'Equal payments lost',''],['Settlement total',p.fixed,p.mismatches?'Review required':'Reconciled by ID',p.mismatches?'warn':'ok']]){
+ const box=el('div',name,'measure '+c);box.append(el('b',money(v),'big'),el('span',hint,'small'));$('stats').append(box)}
+ fill('result',p.mismatches?'The totals agree, but two payments changed. Block the migration.':'Two claims each paid $120. Deduplicating by amount would drop one of them.');
+ $('rows').replaceChildren(...p.rows.map(a=>{let tr=el('tr');a.forEach((v,i)=>tr.append(el('td',[1,3,4].includes(i)?money(v):v,i===4&&v!==a[1]?'mark':'')));return tr}));
+ fill('sql',Object.entries(p.checks).map(([name,q])=>'-- '+name+'\n'+q+';').join('\n\n'));
+ }else{
+ fill('proofhead','Review the evidence');badge('badge','Metadata only',false);
+ $('plain').replaceChildren(el('p',r.mode==='before'?'The original field has one row per claim. Switch to After migration to check the revised source.':'Only the synthetic paid_amount migration has row-level checks. For other mappings, verify these details with the source owner.'));
+ const l=el('ol');for(const t of ['Confirm the business key and expected row grain.','Check units, lifecycle and source definitions.','Compare key coverage and per-key values on an aligned snapshot.'])l.append(el('li',t));$('plain').append(l)
+ }
+}
+let id=0;async function run(e){if(e)e.preventDefault();const mine=++id;$('go').disabled=true;try{let resp=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({field:$('field').value,description:$('desc').value,before:$('phase').value==='before',mismatch:$('bad').checked})});const r=await resp.json();if(mine!==id)return;if(!resp.ok)throw Error(r.error);$('main').hidden=false;update(r)}catch(err){if(mine===id){$('notice').hidden=false;$('main').hidden=true;fill('notice',err.message+' · Launch with python app.py and use the local address.')}}finally{if(mine===id)$('go').disabled=false}}
+$('form').onsubmit=run;$('phase').onchange=()=>{$('bad').checked=false;run()};$('bad').onchange=run;run()
+</script></body></html>
